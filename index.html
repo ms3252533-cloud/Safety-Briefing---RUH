@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RUH Station Weekly Safety Briefing – March 29</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:   #0B1F3A;
+  --navy2:  #132B4E;
+  --navy3:  #1E3A5F;
+  --blue:   #1A4A7A;
+  --red:    #C8102E;
+  --red2:   #E8163A;
+  --black:  #0D0D0D;
+  --body:   #2C3E50;
+  --muted:  #6B7A8D;
+  --light:  #EAF0F7;
+  --bg:     #F8FAFB;
+  --white:  #FFFFFF;
+  --border: #D6E2EE;
+  --shadow: 0 2px 20px rgba(11,31,58,0.08);
+  --shadow-lg: 0 8px 40px rgba(11,31,58,0.14);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--body);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background-image: radial-gradient(circle, rgba(11,31,58,0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events:none;
+  z-index:0;
+}
+
+.page {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 32px 20px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── HEADER ── */
+.header {
+  background: var(--white);
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  padding: 32px 32px 28px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+  animation: slideDown 0.6s cubic-bezier(.4,0,.2,1) both;
+}
+
+.header::before {
+  content:'';
+  position:absolute;
+  top:0; left:0; right:0;
+  height:5px;
+  background: linear-gradient(90deg, var(--navy), var(--red), var(--navy));
+}
+
+.header::after {
+  content:'⚠';
+  position:absolute;
+  right:-10px; top:8px;
+  font-size:130px;
+  opacity:0.03;
+  color:var(--navy);
+  pointer-events:none;
+  user-select:none;
+}
+
+.header-top {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+}
+
+.eyebrow {
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  background: var(--light);
+  border: 1px solid var(--border);
+  border-radius:999px;
+  padding:4px 12px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  color:var(--navy);
+  margin-bottom:12px;
+}
+
+.eyebrow .live-dot {
+  width:6px; height:6px;
+  border-radius:50%;
+  background:var(--red);
+  animation: blink 1.8s infinite;
+}
+
+.header h1 {
+  font-family:'DM Serif Display', serif;
+  font-size: clamp(26px, 5.5vw, 44px);
+  color: var(--navy);
+  line-height:1.1;
+  letter-spacing:-0.5px;
+}
+
+.header h1 em {
+  color: var(--red);
+  font-style: italic;
+}
+
+.header-date {
+  background: var(--navy);
+  color: #fff;
+  border-radius: 12px;
+  padding: 10px 16px;
+  text-align:center;
+  flex-shrink:0;
+}
+
+.header-date .day {
+  font-family:'DM Serif Display',serif;
+  font-size:28px;
+  line-height:1;
+  color:#fff;
+}
+
+.header-date .month {
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:rgba(255,255,255,0.6);
+  margin-top:2px;
+}
+
+.header-divider {
+  height:1px;
+  background: linear-gradient(90deg, var(--navy), rgba(200,16,46,0.6), transparent);
+  margin:20px 0 16px;
+  opacity:0.25;
+}
+
+.header-meta {
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.meta-chip {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:12px;
+  color:var(--muted);
+  font-weight:500;
+}
+
+.meta-chip svg {
+  width:14px; height:14px;
+  stroke:var(--navy3);
+  fill:none;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+/* ── PROGRESS ── */
+.progress-section {
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:18px 20px 22px;
+  margin-bottom:20px;
+  box-shadow:var(--shadow);
+  animation: slideDown 0.5s 0.15s cubic-bezier(.4,0,.2,1) both;
+}
+
+.progress-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:10px;
+}
+
+.progress-label {
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--navy);
+}
+
+.progress-count {
+  font-size:12px;
+  font-weight:600;
+  color:var(--muted);
+}
+
+.progress-count span { color:var(--navy); font-weight:700; }
+
+.progress-track {
+  background:var(--light);
+  border-radius:999px;
+  height:8px;
+  overflow:hidden;
+  margin-bottom:14px;
+}
+
+.progress-fill {
+  height:100%;
+  background: linear-gradient(90deg, var(--navy), var(--red));
+  border-radius:999px;
+  width:0%;
+  transition: width 0.6s cubic-bezier(.4,0,.2,1);
+}
+
+.step-pills {
+  display:flex;
+  gap:8px;
+}
+
+.step-pill {
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+
+.step-pill-bar {
+  width:100%;
+  height:4px;
+  border-radius:999px;
+  background:var(--light);
+  border:1px solid var(--border);
+  transition:background 0.4s, border-color 0.4s;
+}
+
+.step-pill.done .step-pill-bar {
+  background:var(--navy);
+  border-color:var(--navy);
+}
+
+.step-pill-label {
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  color:var(--muted);
+  transition:color 0.3s;
+}
+
+.step-pill.done .step-pill-label { color:var(--navy); }
+
+/* ── INSTRUCTION ── */
+.instruction-strip {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:#FFF8F8;
+  border:1px solid rgba(200,16,46,0.2);
+  border-left:4px solid var(--red);
+  border-radius:10px;
+  padding:11px 16px;
+  font-size:12.5px;
+  color:var(--red);
+  font-weight:500;
+  margin-bottom:20px;
+  animation: slideDown 0.5s 0.2s cubic-bezier(.4,0,.2,1) both;
+}
+
+.instruction-strip svg {
+  width:16px; height:16px;
+  stroke:var(--red); fill:none;
+  stroke-width:2; stroke-linecap:round;
+  flex-shrink:0;
+}
+
+/* ── CARDS ── */
+.topics { display:flex; flex-direction:column; gap:14px; }
+
+.card {
+  background:var(--white);
+  border:1.5px solid var(--border);
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  transition:box-shadow 0.3s, border-color 0.3s, transform 0.2s;
+  animation: slideUp 0.5s cubic-bezier(.4,0,.2,1) both;
+}
+
+.card:nth-child(1){animation-delay:0.1s}
+.card:nth-child(2){animation-delay:0.2s}
+.card:nth-child(3){animation-delay:0.3s}
+
+.card:hover {
+  box-shadow:var(--shadow-lg);
+  transform:translateY(-1px);
+  border-color:rgba(11,31,58,0.25);
+}
+
+.card.open {
+  border-color:var(--navy);
+  box-shadow: 0 4px 30px rgba(11,31,58,0.12);
+}
+
+.card-trigger {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:18px 20px;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  user-select:none;
+  transition:background 0.2s;
+  position:relative;
+}
+
+.card-trigger::before {
+  content:'';
+  position:absolute;
+  left:0; top:0; bottom:0;
+  width:4px;
+  background:var(--navy);
+  transform:scaleY(0);
+  transform-origin:top;
+  transition:transform 0.35s cubic-bezier(.4,0,.2,1);
+}
+
+.card.open .card-trigger::before { transform:scaleY(1); }
+.card.open .card-trigger { background:rgba(11,31,58,0.02); }
+.card-trigger:active { background:rgba(11,31,58,0.04); }
+
+.topic-icon-wrap {
+  width:50px; height:50px;
+  border-radius:14px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px;
+  background:var(--light);
+  border:1.5px solid var(--border);
+  flex-shrink:0;
+  transition:background 0.3s, border-color 0.3s;
+  position:relative;
+}
+
+.card.open .topic-icon-wrap {
+  background:var(--navy);
+  border-color:var(--navy);
+}
+
+.icon-check {
+  position:absolute;
+  top:-6px; right:-6px;
+  width:18px; height:18px;
+  border-radius:50%;
+  background:var(--navy);
+  border:2px solid var(--white);
+  display:flex; align-items:center; justify-content:center;
+  font-size:9px; color:#fff;
+  opacity:0; transform:scale(0);
+  transition:opacity 0.3s, transform 0.35s cubic-bezier(.4,0,.2,1);
+}
+
+.card.read .icon-check { opacity:1; transform:scale(1); }
+
+.topic-info { flex:1; min-width:0; }
+
+.topic-num {
+  font-size:9.5px;
+  font-weight:700;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:3px;
+  transition:color 0.3s;
+}
+
+.card.open .topic-num { color:var(--navy); }
+
+.topic-name {
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(14px,3vw,18px);
+  color:var(--navy);
+  line-height:1.2;
+}
+
+.topic-risk {
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  margin-top:5px;
+  font-size:9.5px;
+  font-weight:700;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  color:var(--red);
+  background:#FFF0F2;
+  border:1px solid rgba(200,16,46,0.2);
+  border-radius:6px;
+  padding:2px 8px;
+}
+
+.toggle-btn {
+  width:32px; height:32px;
+  border-radius:10px;
+  background:var(--light);
+  border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0;
+  transition:background 0.3s, border-color 0.3s, transform 0.35s;
+}
+
+.toggle-btn svg {
+  width:14px; height:14px;
+  stroke:var(--muted); fill:none;
+  stroke-width:2.5; stroke-linecap:round;
+  transition:stroke 0.3s;
+}
+
+.card.open .toggle-btn {
+  background:var(--navy);
+  border-color:var(--navy);
+  transform:rotate(180deg);
+}
+
+.card.open .toggle-btn svg { stroke:#fff; }
+
+/* ── CARD BODY ── */
+.card-body {
+  max-height:0;
+  overflow:hidden;
+  transition:max-height 0.55s cubic-bezier(.4,0,.2,1);
+}
+
+.card.open .card-body { max-height:1000px; }
+
+.card-inner {
+  padding:0 24px 24px;
+  border-top:1px solid var(--border);
+  padding-top:22px;
+}
+
+/* Section tabs */
+.section-tabs {
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+  background:var(--light);
+  border-radius:12px;
+  padding:5px;
+}
+
+.stab {
+  flex:1;
+  min-width:0;
+  padding:7px 10px;
+  border-radius:9px;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:0.2px;
+  cursor:pointer;
+  border:none;
+  color:var(--muted);
+  background:transparent;
+  transition:all 0.2s;
+  -webkit-tap-highlight-color:transparent;
+  text-align:center;
+  white-space:nowrap;
+}
+
+.stab:hover { color:var(--navy); }
+
+.stab.active {
+  background:var(--white);
+  color:var(--navy);
+  font-weight:700;
+  box-shadow: 0 1px 6px rgba(11,31,58,0.1);
+}
+
+/* Section panels */
+.section-panel { display:none; }
+.section-panel.visible {
+  display:block;
+  animation:panelIn 0.3s ease both;
+}
+
+@keyframes panelIn {
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.section-heading {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--navy);
+  margin-bottom:10px;
+}
+
+.section-heading .bar {
+  width:18px; height:2px;
+  background:var(--red);
+  border-radius:1px;
+  flex-shrink:0;
+}
+
+.section-text {
+  font-size:13.5px;
+  line-height:1.7;
+  color:var(--body);
+}
+
+.blist {
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+}
+
+.blist li {
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  font-size:13.5px;
+  line-height:1.6;
+  color:var(--body);
+}
+
+.blist li .bul {
+  width:7px; height:7px;
+  border-radius:2px;
+  background:var(--red);
+  flex-shrink:0;
+  margin-top:7px;
+}
+
+.safety-callout {
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  background:var(--navy);
+  border-radius:12px;
+  padding:18px 18px;
+}
+
+.callout-icon { font-size:22px; flex-shrink:0; }
+
+.callout-text {
+  font-family:'DM Serif Display',serif;
+  font-size:15px;
+  color:#fff;
+  line-height:1.65;
+  font-style:italic;
+}
+
+/* Read button */
+.read-btn {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-top:20px;
+  padding:10px 18px;
+  border-radius:10px;
+  background:transparent;
+  border:1.5px solid var(--border);
+  color:var(--muted);
+  font-family:'DM Sans',sans-serif;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:0.4px;
+  cursor:pointer;
+  transition:all 0.25s;
+  -webkit-tap-highlight-color:transparent;
+}
+
+.read-btn:hover {
+  background:var(--navy);
+  border-color:var(--navy);
+  color:#fff;
+}
+
+.read-btn.marked {
+  background:rgba(11,31,58,0.06);
+  border-color:var(--navy);
+  color:var(--navy);
+  cursor:default;
+}
+
+.read-btn svg {
+  width:14px; height:14px;
+  stroke:currentColor; fill:none;
+  stroke-width:2.5; stroke-linecap:round;
+  flex-shrink:0;
+}
+
+/* ── COMPLETION ── */
+.completion {
+  display:none;
+  margin-top:24px;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy3) 100%);
+  border-radius:16px;
+  padding:32px 28px;
+  text-align:center;
+}
+
+.completion.show {
+  display:block;
+  animation: bounceIn 0.5s cubic-bezier(.4,0,.2,1) both;
+}
+
+.completion-icon { font-size:40px; margin-bottom:12px; }
+
+.completion h3 {
+  font-family:'DM Serif Display',serif;
+  font-size:24px;
+  color:#fff;
+  margin-bottom:6px;
+}
+
+.completion p {
+  font-size:13px;
+  color:rgba(255,255,255,0.65);
+  max-width:360px;
+  margin:0 auto;
+  line-height:1.65;
+}
+
+.completion-line {
+  height:2px;
+  background:linear-gradient(90deg,transparent,var(--red),transparent);
+  margin:14px auto;
+  max-width:120px;
+}
+
+/* ── FOOTER ── */
+.footer {
+  margin-top:40px;
+  text-align:center;
+  padding-top:20px;
+  border-top:1px solid var(--border);
+}
+
+.footer-brand {
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+.footer-brand strong { color:var(--navy); }
+
+.footer-sub {
+  font-size:11px;
+  color:#B0BAC6;
+  margin-top:4px;
+}
+
+/* ── KEYFRAMES ── */
+@keyframes slideDown {
+  from{opacity:0;transform:translateY(-16px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes slideUp {
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes bounceIn {
+  0%{opacity:0;transform:scale(0.92)}
+  60%{transform:scale(1.02)}
+  100%{opacity:1;transform:scale(1)}
+}
+@keyframes blink {
+  0%,100%{opacity:1}50%{opacity:0.3}
+}
+
+/* ── MOBILE ── */
+@media(max-width:500px){
+  .page{padding:16px 12px 60px}
+  .header{padding:24px 18px 20px}
+  .card-trigger{padding:14px 16px;gap:11px}
+  .topic-icon-wrap{width:44px;height:44px;font-size:19px;border-radius:11px}
+  .card-inner{padding:0 14px 18px;padding-top:16px}
+  .stab{font-size:10px;padding:6px 8px}
+  .section-tabs{gap:4px;padding:4px}
+  .header-date .day{font-size:22px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-top">
+      <div>
+        <div class="eyebrow"><span class="live-dot"></span> Weekly Safety Briefing</div>
+        <h1>RUH Station<br><em>Safety</em> Workshop</h1>
+      </div>
+      <div class="header-date">
+        <div class="day">29</div>
+        <div class="month">March · 2025</div>
+      </div>
+    </div>
+    <div class="header-divider"></div>
+    <div class="header-meta">
+      <span class="meta-chip">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        RUH Station — GSE Workshop
+      </span>
+      <span class="meta-chip">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        All Workshop Staff
+      </span>
+      <span class="meta-chip">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        3 Safety Topics
+      </span>
+    </div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-section">
+    <div class="progress-header">
+      <span class="progress-label">Briefing Progress</span>
+      <span class="progress-count"><span id="doneCount">0</span> of 3 topics reviewed</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="step-pills">
+      <div class="step-pill" data-index="0" onclick="openCard(0)">
+        <div class="step-pill-bar"></div>
+        <div class="step-pill-label">Topic 1</div>
+      </div>
+      <div class="step-pill" data-index="1" onclick="openCard(1)">
+        <div class="step-pill-bar"></div>
+        <div class="step-pill-label">Topic 2</div>
+      </div>
+      <div class="step-pill" data-index="2" onclick="openCard(2)">
+        <div class="step-pill-bar"></div>
+        <div class="step-pill-label">Topic 3</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSTRUCTION -->
+  <div class="instruction-strip">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    Tap a topic card to open it. Use the tabs inside to browse each section. Mark as Read to track your progress.
+  </div>
+
+  <!-- TOPICS -->
+  <div class="topics">
+
+    <!-- CARD 1 -->
+    <div class="card" id="card0">
+      <div class="card-trigger" onclick="toggleCard(0)">
+        <div class="topic-icon-wrap">🧴<div class="icon-check">✓</div></div>
+        <div class="topic-info">
+          <div class="topic-num">Topic 01 of 03</div>
+          <div class="topic-name">Overlooking Personal Hygiene in Workshop</div>
+          <div class="topic-risk">⚠ Health Risk</div>
+        </div>
+        <div class="toggle-btn"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+      </div>
+      <div class="card-body">
+        <div class="card-inner">
+          <div class="section-tabs">
+            <div class="stab active" onclick="switchTab(0,'what')">What It Means</div>
+            <div class="stab" onclick="switchTab(0,'how')">How It Appears</div>
+            <div class="stab" onclick="switchTab(0,'why')">Why Dangerous</div>
+            <div class="stab" onclick="switchTab(0,'msg')">Safety Message</div>
+          </div>
+
+          <div class="section-panel visible" data-card="0" data-tab="what">
+            <div class="section-heading"><span class="bar"></span>What It Means</div>
+            <p class="section-text">Poor hygiene significantly increases a technician's exposure to hazardous contaminants, chemicals, and biological risks in the workshop environment. Regular, consistent hygiene practices are your first line of personal defense.</p>
+          </div>
+          <div class="section-panel" data-card="0" data-tab="how">
+            <div class="section-heading"><span class="bar"></span>How It Appears in a GSE Workshop</div>
+            <ul class="blist">
+              <li><span class="bul"></span>Hands not washed thoroughly after handling fuels, hydraulic oils, or lubricants</li>
+              <li><span class="bul"></span>PPE reused without cleaning, inspection, or decontamination</li>
+              <li><span class="bul"></span>Eating or drinking near active maintenance areas or contaminated surfaces</li>
+            </ul>
+          </div>
+          <div class="section-panel" data-card="0" data-tab="why">
+            <div class="section-heading"><span class="bar"></span>Why It Is Dangerous</div>
+            <ul class="blist">
+              <li><span class="bul"></span>Direct risk of skin irritation, chemical burns, or long-term infections</li>
+              <li><span class="bul"></span>Cross-contamination can spread rapidly among workshop staff</li>
+              <li><span class="bul"></span>Reduced alertness and productivity linked to preventable illness</li>
+            </ul>
+          </div>
+          <div class="section-panel" data-card="0" data-tab="msg">
+            <div class="section-heading"><span class="bar"></span>Safety Message</div>
+            <div class="safety-callout">
+              <span class="callout-icon">🛡️</span>
+              <span class="callout-text">"Clean hands and PPE save more than just hygiene — they protect your health, your team, and your career."</span>
+            </div>
+          </div>
+
+          <button class="read-btn" id="readBtn0" onclick="markRead(0)">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            Mark as Read
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="card" id="card1">
+      <div class="card-trigger" onclick="toggleCard(1)">
+        <div class="topic-icon-wrap">🚨<div class="icon-check">✓</div></div>
+        <div class="topic-info">
+          <div class="topic-num">Topic 02 of 03</div>
+          <div class="topic-name">Emergency Response Awareness</div>
+          <div class="topic-risk">⚠ Critical Safety</div>
+        </div>
+        <div class="toggle-btn"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+      </div>
+      <div class="card-body">
+        <div class="card-inner">
+          <div class="section-tabs">
+            <div class="stab active" onclick="switchTab(1,'what')">What It Means</div>
+            <div class="stab" onclick="switchTab(1,'how')">How It Appears</div>
+            <div class="stab" onclick="switchTab(1,'why')">Why Dangerous</div>
+            <div class="stab" onclick="switchTab(1,'msg')">Safety Message</div>
+          </div>
+
+          <div class="section-panel visible" data-card="1" data-tab="what">
+            <div class="section-heading"><span class="bar"></span>What It Means</div>
+            <p class="section-text">Being unaware of or unprepared for emergency procedures critically delays action during life-threatening situations — and can compound an already serious incident into a catastrophe.</p>
+          </div>
+          <div class="section-panel" data-card="1" data-tab="how">
+            <div class="section-heading"><span class="bar"></span>How It Appears in a GSE Workshop</div>
+            <ul class="blist">
+              <li><span class="bul"></span>Employees uncertain about evacuation routes or designated assembly points</li>
+              <li><span class="bul"></span>Fire extinguishers and alarms ignored, misunderstood, or incorrectly operated</li>
+              <li><span class="bul"></span>Delayed response to spills, vehicle incidents, or equipment malfunctions</li>
+            </ul>
+          </div>
+          <div class="section-panel" data-card="1" data-tab="why">
+            <div class="section-heading"><span class="bar"></span>Why It Is Dangerous</div>
+            <ul class="blist">
+              <li><span class="bul"></span>Substantially increased risk of serious injury or major property damage</li>
+              <li><span class="bul"></span>Panic and confusion triggering secondary incidents and escalation</li>
+              <li><span class="bul"></span>Extended operational downtime and disruption to the station</li>
+            </ul>
+          </div>
+          <div class="section-panel" data-card="1" data-tab="msg">
+            <div class="section-heading"><span class="bar"></span>Safety Message</div>
+            <div class="safety-callout">
+              <span class="callout-icon">🚒</span>
+              <span class="callout-text">"Know your emergency procedures. Quick, informed action saves lives — hesitation costs them."</span>
+            </div>
+          </div>
+
+          <button class="read-btn" id="readBtn1" onclick="markRead(1)">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            Mark as Read
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="card" id="card2">
+      <div class="card-trigger" onclick="toggleCard(2)">
+        <div class="topic-icon-wrap">📋<div class="icon-check">✓</div></div>
+        <div class="topic-info">
+          <div class="topic-num">Topic 03 of 03</div>
+          <div class="topic-name">Timely Reporting of Concerns</div>
+          <div class="topic-risk">⚠ Accountability</div>
+        </div>
+        <div class="toggle-btn"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+      </div>
+      <div class="card-body">
+        <div class="card-inner">
+          <div class="section-tabs">
+            <div class="stab active" onclick="switchTab(2,'what')">What It Means</div>
+            <div class="stab" onclick="switchTab(2,'how')">How It Appears</div>
+            <div class="stab" onclick="switchTab(2,'why')">Why Dangerous</div>
+            <div class="stab" onclick="switchTab(2,'msg')">Safety Message</div>
+          </div>
+
+          <div class="section-panel visible" data-card="2" data-tab="what">
+            <div class="section-heading"><span class="bar"></span>What It Means</div>
+            <p class="section-text">Delaying or avoiding the reporting of hazards, defects, or unsafe behavior allows minor issues to silently escalate into major risks — sometimes with no warning before a serious incident occurs.</p>
+          </div>
+          <div class="section-panel" data-card="2" data-tab="how">
+            <div class="section-heading"><span class="bar"></span>How It Appears in a GSE Workshop</div>
+            <ul class="blist">
+              <li><span class="bul"></span>Equipment faults and defects not logged immediately after discovery</li>
+              <li><span class="bul"></span>Near-misses or minor incidents dismissed and left unrecorded</li>
+              <li><span class="bul"></span>Unsafe conditions left unreported and unchanged for days or longer</li>
+            </ul>
+          </div>
+          <div class="section-panel" data-card="2" data-tab="why">
+            <div class="section-heading"><span class="bar"></span>Why It Is Dangerous</div>
+            <ul class="blist">
+              <li><span class="bul"></span>Small, overlooked issues can rapidly escalate into serious accidents</li>
+              <li><span class="bul"></span>Equipment may fail unexpectedly during live operations</li>
+              <li><span class="bul"></span>Accountability and the station's safety culture become seriously compromised</li>
+            </ul>
+          </div>
+          <div class="section-panel" data-card="2" data-tab="msg">
+            <div class="section-heading"><span class="bar"></span>Safety Message</div>
+            <div class="safety-callout">
+              <span class="callout-icon">📣</span>
+              <span class="callout-text">"Report hazards, incidents, and concerns immediately. Early reporting prevents accidents — silence enables them."</span>
+            </div>
+          </div>
+
+          <button class="read-btn" id="readBtn2" onclick="markRead(2)">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            Mark as Read
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /topics -->
+
+  <!-- COMPLETION -->
+  <div class="completion" id="completionBox">
+    <div class="completion-icon">✅</div>
+    <h3>Briefing Complete</h3>
+    <div class="completion-line"></div>
+    <p>You have reviewed all 3 safety topics for this week. Thank you for your commitment to a safer workplace at RUH Station.</p>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-brand"><strong>RUH Station</strong> · GSE Workshop</div>
+    <div class="footer-sub">Weekly Safety Briefing · March 29, 2025</div>
+  </div>
+
+</div><!-- /page -->
+
+<script>
+  const readState = [false, false, false];
+  const openState = [false, false, false];
+
+  function toggleCard(i) {
+    if (openState[i]) {
+      document.getElementById('card' + i).classList.remove('open');
+      openState[i] = false;
+    } else {
+      openCard(i);
+    }
+  }
+
+  function openCard(i) {
+    [0,1,2].forEach(j => {
+      if (j !== i) {
+        document.getElementById('card' + j).classList.remove('open');
+        openState[j] = false;
+      }
+    });
+    const card = document.getElementById('card' + i);
+    card.classList.add('open');
+    openState[i] = true;
+    setTimeout(() => card.scrollIntoView({ behavior:'smooth', block:'nearest' }), 60);
+  }
+
+  function switchTab(cardIdx, tab) {
+    const card = document.getElementById('card' + cardIdx);
+    card.querySelectorAll('.stab').forEach(t => t.classList.remove('active'));
+    card.querySelectorAll('.section-panel').forEach(p => p.classList.remove('visible'));
+    const tabOrder = ['what','how','why','msg'];
+    card.querySelectorAll('.stab')[tabOrder.indexOf(tab)].classList.add('active');
+    card.querySelector(`[data-tab="${tab}"]`).classList.add('visible');
+  }
+
+  function markRead(i) {
+    if (readState[i]) return;
+    readState[i] = true;
+    document.getElementById('card' + i).classList.add('read');
+    const btn = document.getElementById('readBtn' + i);
+    btn.classList.add('marked');
+    btn.innerHTML = `<svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round"><polyline points="20 6 9 17 4 12"/></svg> Completed ✓`;
+    updateProgress();
+    const next = [0,1,2].find(j => j > i && !readState[j]);
+    if (next !== undefined) setTimeout(() => openCard(next), 400);
+  }
+
+  function updateProgress() {
+    const done = readState.filter(Boolean).length;
+    document.getElementById('doneCount').textContent = done;
+    document.getElementById('progressFill').style.width = (done / 3 * 100) + '%';
+    document.querySelectorAll('.step-pill').forEach((pill, idx) => {
+      pill.classList.toggle('done', readState[idx]);
+    });
+    if (done === 3) {
+      const box = document.getElementById('completionBox');
+      box.classList.add('show');
+      setTimeout(() => box.scrollIntoView({ behavior:'smooth', block:'nearest' }), 300);
+    }
+  }
+
+  setTimeout(() => openCard(0), 500);
+</script>
+</body>
+</html>
